@@ -677,6 +677,32 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .lightbox.lb-tall .lb-figure img { max-height: none; width: min(900px, 92vw); }
 .lightbox.lb-tall .lb-close { position: fixed; }
 
+/* CTAs */
+.nav-cta { padding: 9px 18px; font-size: .88rem; margin-left: 8px; }
+.nav { flex-wrap: nowrap; }
+.nav nav { margin-left: auto; }
+.cta-band { background: linear-gradient(120deg, #004F5F, #0A6B7D 55%, #004F5F); background-size: 200% 100%; animation: bandShift 10s ease-in-out infinite alternate; color: #fff; padding: 56px 0; }
+@keyframes bandShift { to { background-position: 100% 0; } }
+.cta-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.cta-band h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.1rem); max-width: 22ch; margin-bottom: 8px; }
+.cta-band p { margin: 0; color: rgba(255,255,255,.88); max-width: 52ch; }
+.cta-band-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.case-cta { margin: 18px 0 0; }
+.case-cta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; color: var(--teal); }
+.case-cta a span { transition: transform .2s ease; }
+.case-cta a:hover span { transform: translateX(5px); }
+.how-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 40px; padding: 22px 26px; border-radius: var(--radius); background: var(--teal-tint); border: 1px solid var(--line); }
+.how-cta p { margin: 0; color: var(--ink-soft); }
+.how-cta b { color: var(--ink); }
+@media (max-width: 860px) { .nav-links { gap: 14px; } }
+@media (max-width: 700px) {
+  .nav { flex-wrap: wrap; }
+  .nav nav { order: 3; width: 100%; margin-left: 0; }
+  .nav-cta { margin-left: auto; }
+}
+@media (max-width: 520px) { .nav-cta { width: auto; padding: 7px 14px; font-size: .82rem; } }
+@media print { .nav-cta, .case-cta { display: none !important; } .cta-band { animation: none; } }
+
   </style>
 </head>
 <body id="top">
@@ -695,6 +721,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <a class="btn btn-primary nav-cta" href="https://calendar.app.google/dNR8fdRBXgcLxRFw6" target="_blank" rel="noopener noreferrer">Book a call</a>
     </div>
   </header>
 
@@ -759,6 +786,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               <dd>get leads from forms or surveys and want every one followed up automatically, without anyone on your team lifting a finger.</dd>
             </dl>
             <p class="case-link-wrap"><a class="case-link" id="link-automation" target="_blank" rel="noopener noreferrer" hidden>Watch the walkthrough</a> <a class="case-link" href="https://drive.google.com/drive/folders/1T5ENQ5RTsXFVL84dP-a7fe3IbAb2GniH?usp=sharing" target="_blank" rel="noopener noreferrer">See more of my projects ↗</a></p>
+            <p class="case-cta"><a href="#contact">Need something like this? Let’s talk <span aria-hidden="true">→</span></a></p>
           </div>
           
 
@@ -800,6 +828,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               <dd>run a restaurant, café or local service and need a clear, mobile-friendly site.</dd>
             </dl>
             <p class="case-link-wrap"><a class="case-link" id="link-website" target="_blank" rel="noopener noreferrer" hidden>View live site</a></p>
+            <p class="case-cta"><a href="#contact">Need something like this? Let’s talk <span aria-hidden="true">→</span></a></p>
           </div>
           <figure class="media" data-key="website" data-alt="Sections of the pizza business website: our story, the take-home pizza spotlight, and our values with hours and contact details" hidden></figure>
         </article>
@@ -822,6 +851,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               <dt>Perfect if you</dt>
               <dd>run events, webinars or educational content and need materials that look consistent.</dd>
             </dl>
+            <p class="case-cta"><a href="#contact">Need something like this? Let’s talk <span aria-hidden="true">→</span></a></p>
           </div>
           <figure class="media" data-key="graphics" data-alt="An educational retirement infographic and a leadership retreat flyer designed in Canva" hidden></figure>
         </article>
@@ -947,7 +977,21 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     </section>
 
     <!-- ABOUT -->
-    <section class="section section-white" id="about" aria-labelledby="about-title">
+        <!-- CTA BAND -->
+    <section class="cta-band" aria-labelledby="cta-band-title">
+      <div class="wrap cta-band-inner reveal">
+        <div>
+          <h2 id="cta-band-title">Like what you see? Let’s talk about your project.</h2>
+          <p>Tell me what you’re working on and where it’s stuck. I’ll reply within one business day with clear next steps.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light btn-shine" href="https://calendar.app.google/dNR8fdRBXgcLxRFw6" target="_blank" rel="noopener noreferrer">Book a call</a>
+          <a class="btn btn-outline-light" href="https://forms.gle/QGDUp8N7BkErWS9V8" target="_blank" rel="noopener noreferrer">Send a message</a>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-white" id="about" aria-labelledby="about-title">
       <div class="wrap about">
         <div class="about-copy reveal">
           <h2 id="about-title">Hi, I’m Ericka.</h2>
@@ -1033,6 +1077,7 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           <li class="reveal"><span class="step-num" aria-hidden="true">2</span><div><strong>Clear scope</strong><p>I confirm what I’ll deliver and when, before I start.</p></div></li>
           <li class="reveal"><span class="step-num" aria-hidden="true">3</span><div><strong>Build and hand over</strong><p>I set it up or maintain it, and document how it works so your team can follow it.</p></div></li>
         </ol>
+        <div class="how-cta reveal"><p><b>Not sure which option fits you?</b> Book a quick call and we’ll figure it out together.</p><a class="btn btn-primary" href="https://calendar.app.google/dNR8fdRBXgcLxRFw6" target="_blank" rel="noopener noreferrer">Book a quick call</a></div>
       </div>
     </section>
 
